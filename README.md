@@ -6,7 +6,7 @@ Use this provider kit when a web app offers **Continue with GitHub**. You choose
 
 This test environment starts Codex as the sandbox agent and opens a separate Chromium window for you. You'll need Docker Sandboxes with Display support and access to Codex. Run `sbx env run .` from this directory. Open [GitHub sign-in](https://github.com/login) in the sandbox browser. You can check that the form loads without entering a password.
 
-This local test uses Chromium Display 2.2.3 with browser tools off. To test a full sign-in, combine the provider with an application kit that supports GitHub. Start on the application's own login page and check that you return to that app after signing in.
+This local test uses Chromium Display 2.2.4 with browser tools off. To test a full sign-in, combine the provider with an application kit that supports GitHub. Start on the application's own login page and check that you return to that app after signing in.
 
 ## Add the provider to an application
 
