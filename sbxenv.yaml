@@ -2,10 +2,10 @@ schemaVersion: "1"
 name: github-signin-check
 agent: codex
 kits:
-  - source: docker.io/olegselajev241/sbx-chromium-display:2.2.4
+  - source: docker.io/olegselajev241/sbx-chromium-display:2.2.5
     args:
       automation: "off"
-  - ./github-signin
+  - docker.io/olegselajev241/sbx-github-signin:0.1.0
 sandboxOptions:
   display: true
   skills: off

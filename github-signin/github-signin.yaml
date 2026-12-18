@@ -3,6 +3,7 @@ schemaVersion: "3"
 kind: mixin
 displayName: GitHub sign-in
 description: Allow GitHub and its static assets for interactive sign-in.
+sourceUrl: https://github.com/shelajev/github-signin-sbx-kit
 licenses: [Apache-2.0]
 version: "0.1.0"
 provides:

@@ -1,23 +1,25 @@
 # Sign in with GitHub in Docker Sandboxes
 
-Use this provider kit when a web app offers **Continue with GitHub**. You choose the account and review the permissions the app requests.
+A sandbox can load an app but block its sign-in page or stylesheets. When an app offers **Continue with GitHub**, add `--kit docker.io/olegselajev241/sbx-github-signin:0.1.0` alongside a browser kit and the kit for your app, as in the DEV example below. You sign in yourself and decide which permissions to grant.
 
-## Check the sign-in page
+## Try it with DEV Community
 
-This test environment starts Codex as the sandbox agent and opens a separate Chromium window for you. You'll need Docker Sandboxes with Display support and access to Codex. Run `sbx env run .` from this directory. Open [GitHub sign-in](https://github.com/login) in the sandbox browser. You can check that the form loads without entering a password.
+You'll need [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) with Display support and a [Codex login](https://developers.openai.com/codex/auth/). The command below opens Chromium with a separate profile and starts Codex in your terminal. It doesn't mount your current folder. If Codex asks you to sign in, follow the instructions in the terminal.
 
-This local test uses Chromium Display 2.2.4 with browser tools off. To test a full sign-in, combine the provider with an application kit that supports GitHub. Start on the application's own login page and check that you return to that app after signing in.
+The command below uses community kits from `olegselajev241` on Docker Hub. The DEV kit allows access to dev.to and its assets. For this manual walkthrough, `--skills off` leaves out your shared agent skills and `--kit-arg automation=off` turns off the Chromium kit's browser tools. Neither flag is required for GitHub sign-in.
 
-## Add the provider to an application
-
-From a workspace containing this repository and an application environment, run the following command. Replace `./my-app` with the directory containing the application's `sbxenv.yaml`. The app environment must include Chromium and Display support. The second file adds the provider to the app's kit list. Use a fresh sandbox name.
+Codex can still access files in the sandbox, including the browser profile. Your GitHub session can stay active after you return to DEV. Only sign in if you trust the agent and the kits with that session.
 
 ```sh
-sbx env run --name my-app-github ./my-app ./github-signin-sbx-kit/provider.yaml
+sbx create codex --name devto-github --display --skills off --kit-arg automation=off \
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-github-signin:0.1.0 \
+  --kit docker.io/olegselajev241/sbx-devto:0.1.0 && sbx run --name devto-github
 ```
 
-Complete sign-in, verification and consent in the sandbox browser. Keep passwords and verification codes out of chat. Your GitHub session may remain active after you return to the app.
+Open [dev.to/enter](https://dev.to/enter) in the sandbox browser. Choose **Continue with GitHub**, complete verification and review any permissions there. Keep passwords and verification codes out of chat. If you expected your drafts and see "Build your profile," check which sign-in method you normally use before continuing.
+
+Once you see your DEV dashboard, open a draft yourself and paste a paragraph into Codex for feedback. To reopen the sandbox, run `sbx run --name devto-github`. See the [DEV kit](https://github.com/shelajev/devto-sbx-kit) for a draft review example.
 
 ## Network access
 
-The kit allows `github.com:443` and `github.githubassets.com:443` for all processes in the sandbox. This includes repository pages on github.com. Other sandbox policies can already allow GitHub or its API. Review the permissions before signing in with an account that can access private repositories.
+The GitHub sign-in kit adds `github.com:443` and `github.githubassets.com:443` for every process in the sandbox. This includes repository pages on github.com. Other sandbox rules still apply. This example covers personal GitHub accounts. If your organization redirects you to a separate sign-in service, this kit doesn't add access to that service.
