@@ -10,7 +10,7 @@ Codex can access files in the sandbox, including the browser profile. Your GitHu
 
 ```sh
 sbx create codex --name devto-github --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.6 --kit docker.io/olegselajev241/sbx-github-signin:0.1.0 \
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.7 --kit docker.io/olegselajev241/sbx-github-signin:0.1.0 \
   --kit docker.io/olegselajev241/sbx-devto:0.1.2 && sbx run --name devto-github
 ```
 
